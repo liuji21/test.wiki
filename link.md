@@ -1,0 +1,1 @@
+http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/CHAP_Intro.html
