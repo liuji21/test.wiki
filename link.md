@@ -1,4 +1,8 @@
 http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/CHAP_Intro.html
+http://try.openstack.org.cn/index.php/Article/index?id=177
+http://www.choudan.net/2013/11/25/OpenStack-Heat-Project%E4%BB%8B%E7%BB%8D.html
+http://blog.csdn.net/lynn_kong/article/details/17195047
+
 
 
 http://www.csdn.net/article/2014-01-16/2818166-hadoop-cluster
