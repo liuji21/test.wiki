@@ -6,3 +6,6 @@ http://blog.csdn.net/lynn_kong/article/details/17195047
 
 
 http://www.csdn.net/article/2014-01-16/2818166-hadoop-cluster
+
+
+http://www.mirantis.com/blog/understanding-openstack-authentication-keystone-pki/
