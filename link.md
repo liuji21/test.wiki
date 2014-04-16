@@ -9,3 +9,5 @@ http://www.csdn.net/article/2014-01-16/2818166-hadoop-cluster
 
 
 http://www.mirantis.com/blog/understanding-openstack-authentication-keystone-pki/
+
+http://docs.openstack.org/developer/heat/
