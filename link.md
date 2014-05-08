@@ -15,3 +15,5 @@ http://docs.openstack.org/developer/heat/
 http://www.zerobanana.com/archive/2013/08/29#heat-dependencies
 
 http://www.openstack.cn/ptag/neutron/page/2
+
+https://docs.google.com/document/d/1DMsnGxQ3P-OwZCF3uxaUeEFaKX8LqUqmmgQ_7EVK7Y8/edit?usp=sharing&invite=CILZ8IED
