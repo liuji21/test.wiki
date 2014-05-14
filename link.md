@@ -21,3 +21,5 @@ https://docs.google.com/document/d/1DMsnGxQ3P-OwZCF3uxaUeEFaKX8LqUqmmgQ_7EVK7Y8/
 https://review.openstack.org/#/c/85852/2
 
 https://review.openstack.org/#/c/85847/
+
+https://github.com/luohao-brian/litevirt-livecd/tree/openstack
