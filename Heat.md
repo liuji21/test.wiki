@@ -80,3 +80,24 @@ def _resolve_attribute(self, name):
         return getattr(phys_resource, name)
     return None
 
+----------------------------------------------------
+Heat向开发人员和系统管理员提供了一种简便地创建和管理一批相关的资源的方法。与AWS的CloudFormation服务类似。此外，Heat的能力还包括类似AWS的Auto Scaling功能。
+
+一、安装
+     使用devstack默认会安装heat相关服务。
+     但是如果需要配合监控使用，需要增加ceilometer（devstack默认不安装）配置。
+
+二、服务简介：
+
+	1. heat-api
+API接口服务
+	2. heat-engine
+核心服务。提供按照模板的编排和事件上报功能。
+	3. heat-api-cfn
+AWS CloudFormation兼容API接口服务
+	4. heat-api-cloudwatch
+类似AWS CloudWatch的API接口服务。H版本已经基本废弃不用了。使用Ceilometer代替它。
+
+三、
+
+
