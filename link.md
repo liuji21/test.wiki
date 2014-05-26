@@ -23,3 +23,5 @@ https://review.openstack.org/#/c/85852/2
 https://review.openstack.org/#/c/85847/
 
 https://github.com/luohao-brian/litevirt-livecd/tree/openstack
+
+http://docs.openstack.org/developer/heat/index.html
