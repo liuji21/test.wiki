@@ -1,3 +1,11 @@
+http://www.flockport.com/lxc-vs-docker/
+stackoverflow.com/questions/16047306/how-is-docker-io-different-from-a-normal-virtual-machine
+www.infoworld.com/article/2609888/virtualization/docker-challenges-virtualization-market-with-containers.html
+http://www.serverwatch.com/server-trends/the-benefits-of-docker-vs.-server-virtualization.html
+http://www.networkcomputing.com/cloud-infrastructure/virtual-machines-vs-containers-a-matter-of-scope/a/d-id/1269190
+http://blog.smartbear.com/web-monitoring/why-containers-instead-of-hypervisors/
+http://opensource.com/business/14/7/why-docker-new-craze-virtualization-and-cloud-computing
+
 http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/CHAP_Intro.html
 http://try.openstack.org.cn/index.php/Article/index?id=177
 http://www.choudan.net/2013/11/25/OpenStack-Heat-Project%E4%BB%8B%E7%BB%8D.html
