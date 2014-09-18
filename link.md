@@ -1,5 +1,5 @@
 http://www.flockport.com/lxc-vs-docker/
-stackoverflow.com/questions/16047306/how-is-docker-io-different-from-a-normal-virtual-machine
+http://stackoverflow.com/questions/16047306/how-is-docker-io-different-from-a-normal-virtual-machine
 www.infoworld.com/article/2609888/virtualization/docker-challenges-virtualization-market-with-containers.html
 http://www.serverwatch.com/server-trends/the-benefits-of-docker-vs.-server-virtualization.html
 http://www.networkcomputing.com/cloud-infrastructure/virtual-machines-vs-containers-a-matter-of-scope/a/d-id/1269190
