@@ -30,3 +30,6 @@ NodeInWrongPowerState: Can not change instance association while node a2ca0cd9-b
 
 (Pdb) p patch
 [{'path': '/instance_info/image_source', 'value': u'2515bb30-c1d9-4acb-b04f-b7a5263e8aac', 'op': 'add'}, {'path': '/instance_info/root_gb', 'value': u'50', 'op': 'add'}, {'path': '/instance_info/swap_mb', 'value': u'0', 'op': 'add'}, {'path': '/instance_uuid', 'value': u'573b1836-b699-4582-b318-91f5c9fa2f8b', 'op': 'add'}]
+
+
+NodeInWrongPowerState
