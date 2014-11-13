@@ -1,90 +1,32 @@
-usage: glance image-create [--id <IMAGE_ID>] [--name <NAME>] [--store <STORE>]
-                           [--disk-format <DISK_FORMAT>]
-                           [--container-format <CONTAINER_FORMAT>]
-                           [--owner <TENANT_ID>] [--size <SIZE>]
-                           [--min-disk <DISK_GB>] [--min-ram <DISK_RAM>]
-                           [--location <IMAGE_URL>] [--file <FILE>]
-                           [--checksum <CHECKSUM>] [--copy-from <IMAGE_URL>]
-                           [--is-public {True,False}]
-                           [--is-protected {True,False}]
-                           [--property <key=value>] [--human-readable]
-                           [--progress]
+2014-11-13 23:47:59.627 DEBUG ironicclient.common.http [req-b24abfe6-68f3-45ea-94e2-635541d31913 admin admin] curl -i -X PATCH -H 'X-Auth-Token: f7970b2be4b0468aabf57d95ff2c5279' -H 'Content-Type: application/json' -H 'Accept: application/json' -H 'User-Agent: python-ironicclient' -d '[{"path": "/instance_info/image_source", "value": "2515bb30-c1d9-4acb-b04f-b7a5263e8aac", "op": "add"}, {"path": "/instance_info/root_gb", "value": "50", "op": "add"}, {"path": "/instance_info/swap_mb", "value": "0", "op": "add"}, {"path": "/instance_uuid", "value": "7bbb20ac-ec53-4375-b87f-2b15c9f8fe03", "op": "add"}]' http://186.100.11.31:6385/v1/v1/nodes/a2ca0cd9-b37d-43b6-9ff7-e1f2afdf3070 from (pid=14830) log_curl_request /opt/stack/python-ironicclient/ironicclient/common/http.py:105
+2014-11-13 23:47:59.720 AUDIT nova.compute.resource_tracker [-] Total physical ram (MB): 1024, total allocated virtual ram (MB): 1024
+2014-11-13 23:47:59.721 AUDIT nova.compute.resource_tracker [-] Free disk (GB): 0
+2014-11-13 23:47:59.722 AUDIT nova.compute.resource_tracker [-] Total usable vcpus: 2, total allocated vcpus: 0
+2014-11-13 23:47:59.723 AUDIT nova.compute.resource_tracker [-] PCI stats: []
+2014-11-13 23:47:59.771 INFO nova.scheduler.client.report [-] Compute_service record updated for ('localhost.localdomain', u'a2
 
-Create a new image.
+2014-11-13 23:47:59.648 DEBUG keystonemiddleware.auth_token [-] Removing headers from request environment: X-Service-Catalog,X-Identity-Status,X-Roles,X-Service-Roles,X-Domain-Name,X-Service-Domain-Name,X-Project-Id,X-Service-Project-Id,X-Project-Domain-Name,X-Service-Project-Domain-Name,X-User-Id,X-Service-User-Id,X-User-Name,X-Service-User-Name,X-Project-Name,X-Service-Project-Name,X-User-Domain-Id,X-Service-User-Domain-Id,X-Domain-Id,X-Service-Domain-Id,X-User-Domain-Name,X-Service-User-Domain-Name,X-Project-Domain-Id,X-Service-Project-Domain-Id,X-Role,X-User,X-Tenant-Name,X-Tenant-Id,X-Tenant from (pid=11398) _remove_auth_headers /usr/lib/python2.7/site-packages/keystonemiddleware/auth_token.py:820
+2014-11-13 23:47:59.648 DEBUG keystonemiddleware.auth_token [-] Authenticating user token from (pid=11398) __call__ /usr/lib/python2.7/site-packages/keystonemiddleware/auth_token.py:748
+2014-11-13 23:47:59.716 DEBUG keystonemiddleware.auth_token [-] Storing token in cache from (pid=11398) store /usr/lib/python2.7/site-packages/keystonemiddleware/auth_token.py:1724
+2014-11-13 23:47:59.718 DEBUG keystonemiddleware.auth_token [-] Authenticating service token from (pid=11398) __call__ /usr/lib/python2.7/site-packages/keystonemiddleware/auth_token.py:767
+2014-11-13 23:47:59.718 DEBUG keystonemiddleware.auth_token [-] Received request from user: user_id None, project_id None, roles None service: user_id None, project_id None, roles None from (pid=11398) __call__ /usr/lib/python2.7/site-packages/keystonemiddleware/auth_token.py:786
+2014-11-13 23:47:59.729 DEBUG oslo.messaging._drivers.amqpdriver [-] MSG_ID is 64c1d8c6e0d4451fb2dab1ce2de5c1ac from (pid=11398) _send /usr/lib/python2.7/site-packages/oslo/messaging/_drivers/amqpdriver.py:369
+2014-11-13 23:47:59.730 DEBUG oslo.messaging._drivers.amqp [-] UNIQUE_ID is b6337cbc9a0a466f90dd38ddb4b1f1ef. from (pid=11398) _add_unique_id /usr/lib/python2.7/site-packages/oslo/messaging/_drivers/amqp.py:246
+2014-11-13 23:47:59.883 WARNING wsme.api [-] Client-side error: Can not change instance association while node a2ca0cd9-b37d-43b6-9ff7-e1f2afdf3070 is in power state power on.
+Traceback (most recent call last):
 
-Optional arguments:
-  --id <IMAGE_ID>       ID of image to reserve.
-  --name <NAME>         Name of image.
-  --store <STORE>       Store to upload image to.
-  --disk-format <DISK_FORMAT>
-                        Disk format of image. Acceptable formats: ami, ari,
-                        aki, vhd, vmdk, raw, qcow2, vdi, and iso.
-  --container-format <CONTAINER_FORMAT>
-                        Container format of image. Acceptable formats: ami,
-                        ari, aki, bare, and ovf.
-  --owner <TENANT_ID>   Tenant who should own image.
-  --size <SIZE>         Size of image data (in bytes). Only used with '--
-                        location' and '--copy_from'.
-  --min-disk <DISK_GB>  Minimum size of disk needed to boot image (in
-                        gigabytes).
-  --min-ram <DISK_RAM>  Minimum amount of ram needed to boot image (in
-                        megabytes).
-  --location <IMAGE_URL>
-                        URL where the data for this image already resides. For
-                        example, if the image data is stored in swift, you
-                        could specify
-                        'swift://account:key@example.com/container/obj'.
-  --file <FILE>         Local file that contains disk image to be uploaded
-                        during creation. Alternatively, images can be passed
-                        to the client via stdin.
-  --checksum <CHECKSUM>
-                        Hash of image data used Glance can use for
-                        verification. Provide a md5 checksum here.
-  --copy-from <IMAGE_URL>
-                        Similar to '--location' in usage, but this indicates
-                        that the Glance server should immediately copy the
-                        data and store it in its configured image store.
-  --is-public {True,False}
-                        Make image accessible to the public.
-  --is-protected {True,False}
-                        Prevent image from being deleted.
-  --property <key=value>
-                        Arbitrary property to associate with image. May be
-                        used multiple times.
-  --human-readable      Print image size in a human-friendly format.
-  --progress            Show upload progress bar.
-  
-  
-[root@localhost home]# glance --debug image-create --name winxp  --file /home/test.qcow2 --disk-format qcow2 --container-format bare
-curl -i -X POST -H 'Content-Length: 197120' -H 'x-image-meta-container_format: bare' -H 'User-Agent: python-glanceclient' -H 'x-image-meta-size: 197120' -H 'x-image-meta-is_public: False' -H 'X-Auth-Token: ***' -H 'Content-Type: application/octet-stream' -H 'x-image-meta-disk_format: qcow2' -H 'x-image-meta-name: winxp' -d '<open file u'/home/test.qcow2', mode 'rb' at 0x33a14b0>' http://186.100.11.21:9292/v1/images
+  File "/usr/lib/python2.7/site-packages/oslo/messaging/rpc/server.py", line 139, in inner
+    return func(*args, **kwargs)
 
-HTTP/1.1 201 Created
-content-length: 454
-etag: ed97c07da477a9d2d140289c3929a24f
-location: http://186.100.11.21:9292/v1/images/7ef1c743-e985-4577-ab9d-3d43153790d6
-date: Tue, 26 Aug 2014 05:23:44 GMT
-content-type: application/json
-x-openstack-request-id: req-8ebe8020-2cf5-4552-931b-9d0c6779caf2
+  File "/opt/stack/ironic/ironic/conductor/manager.py", line 287, in update_node
+    pstate=node_obj.power_state)
 
-{"image": {"status": "active", "deleted": false, "container_format": "bare", "min_ram": 0, "updated_at": "2014-08-26T05:23:44", "owner": "f6b6615ea7f5435aac6d6afa2612f254", "min_disk": 0, "is_public": false, "deleted_at": null, "id": "7ef1c743-e985-4577-ab9d-3d43153790d6", "size": 197120, "name": "winxp", "checksum": "ed97c07da477a9d2d140289c3929a24f", "created_at": "2014-08-26T05:23:44", "disk_format": "qcow2", "properties": {}, "protected": false}}
+NodeInWrongPowerState: Can not change instance association while node a2ca0cd9-b37d-43b6-9ff7-e1f2afdf3070 is in power state power on.
 
-+------------------+--------------------------------------+
-| Property         | Value                                |
-+------------------+--------------------------------------+
-| checksum         | ed97c07da477a9d2d140289c3929a24f     |
-| container_format | bare                                 |
-| created_at       | 2014-08-26T05:23:44                  |
-| deleted          | False                                |
-| deleted_at       | None                                 |
-| disk_format      | qcow2                                |
-| id               | 7ef1c743-e985-4577-ab9d-3d43153790d6 |
-| is_public        | False                                |
-| min_disk         | 0                                    |
-| min_ram          | 0                                    |
-| name             | winxp                                |
-| owner            | f6b6615ea7f5435aac6d6afa2612f254     |
-| protected        | False                                |
-| size             | 197120                               |
-| status           | active                               |
-| updated_at       | 2014-08-26T05:23:44                  |
-+------------------+--------------------------------------+
+186.100.11.31 - - [13/Nov/2014 23:47:59] "PATCH /v1/nodes/a2ca0cd9-b37d-43b6-9ff7-e1f2afdf3070 HTTP/1.1" 409 647
+
+
+
+
+(Pdb) p patch
+[{'path': '/instance_info/image_source', 'value': u'2515bb30-c1d9-4acb-b04f-b7a5263e8aac', 'op': 'add'}, {'path': '/instance_info/root_gb', 'value': u'50', 'op': 'add'}, {'path': '/instance_info/swap_mb', 'value': u'0', 'op': 'add'}, {'path': '/instance_uuid', 'value': u'573b1836-b699-4582-b318-91f5c9fa2f8b', 'op': 'add'}]
