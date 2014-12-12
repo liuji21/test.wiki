@@ -1,3 +1,5 @@
+http://blog.flux7.com/blogs/docker/docker-tutorial-series-part-4-registry-workflows
+
 http://www.flockport.com/lxc-vs-docker/
 http://stackoverflow.com/questions/16047306/how-is-docker-io-different-from-a-normal-virtual-machine
 www.infoworld.com/article/2609888/virtualization/docker-challenges-virtualization-market-with-containers.html
