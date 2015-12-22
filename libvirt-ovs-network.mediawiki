@@ -1,5 +1,7 @@
 1、安装openvswitch
+
 2、增加ovs网桥test：ovs-vsctl add-br test
+
 3、使用libvirt创建两个VM，虚拟网卡配置分别为：
     <interface type='bridge'>
         <source bridge='test'/>
@@ -16,4 +18,5 @@
         <model type='virtio' />
         <driver name='vhost'/>
     </interface>
+
 4、两个VM之间通了。配置IP即可。
