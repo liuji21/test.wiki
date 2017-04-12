@@ -12,14 +12,12 @@ nova-api:
 
 nova-schedule:
 
-	1. nova.openstack.common.rpc.amqp.ProxyCallback#__call__
-调用spawn_n启动协程，对应处理函数为：nova.openstack.common.rpc.amqp.ProxyCallback#_process_data
+	1. nova.openstack.common.rpc.amqp.ProxyCallback#__call__    调用spawn_n启动协程，对应处理函数为：nova.openstack.common.rpc.amqp.ProxyCallback#_process_data
 	2. nova.openstack.common.rpc.amqp.ProxyCallback#_process_data
-rval = self.proxy.dispatch(ctxt, version, method, namespace,
+           rval = self.proxy.dispatch(ctxt, version, method, namespace,
                                        **args)
 	3. nova.openstack.common.rpc.dispatcher.RpcDispatcher#dispatch
-result = getattr(proxyobj, method)(ctxt, **kwargs)
-调用rpc apis中的方法名为method的方法。创建虚拟机的rpc消息的method为run_instance，对应的处理方法为nova.scheduler.manager.SchedulerManager#run_instance
+           result = getattr(proxyobj, method)(ctxt, **kwargs)   调用rpc apis中的方法名为method的方法。创建虚拟机的rpc消息的method为run_instance，对应的处理方法为nova.scheduler.manager.SchedulerManager#run_instance
 	4. nova.scheduler.manager.SchedulerManager#run_instance
 调用配置的filter driver的schedule_run_instance函数。默认driver为：nova.scheduler.filter_scheduler.FilterScheduler
 	5. nova.scheduler.filter_scheduler.FilterScheduler#schedule_run_instance
