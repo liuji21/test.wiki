@@ -21,48 +21,30 @@ nova-schedule:
 	4. nova.scheduler.manager.SchedulerManager#run_instance    调用配置的filter driver的schedule_run_instance函数。默认driver为：nova.scheduler.filter_scheduler.FilterScheduler
 	5. nova.scheduler.filter_scheduler.FilterScheduler#schedule_run_instance
 		1. nova.scheduler.filter_scheduler.FilterScheduler#_schedule   其中调用host manager类（由CONF.scheduler_host_manager指定）对象的get_filtered_hosts方法，获得可选用的compute节点。
-		2. nova.scheduler.host_manager.HostManager#get_filtered_hosts    调用nova.scheduler.host_manager.HostManager#_choose_host_filters获得CONF.scheduler_default_filters定义的filter集合
-然后调用nova.filters.BaseFilterHandler#get_filtered_objects执行各个filter的过滤
-		3. nova.filters.BaseFilterHandler#get_filtered_objects
-执行各个filter的过滤
-
-
-
+		2. nova.scheduler.host_manager.HostManager#get_filtered_hosts    调用nova.scheduler.host_manager.HostManager#_choose_host_filters获得CONF.scheduler_default_filters定义的filter集合。然后调用nova.filters.BaseFilterHandler#get_filtered_objects执行各个filter的过滤
+		3. nova.filters.BaseFilterHandler#get_filtered_objects    执行各个filter的过滤
 	6. nova.scheduler.filter_scheduler.FilterScheduler#_provision_resource
-	7. nova.compute.rpcapi.ComputeAPI#run_instance   
-ComputeAPI中的方法为compute节点支持的处理
-
+	7. nova.compute.rpcapi.ComputeAPI#run_instance   ComputeAPI中的方法为compute节点支持的处理
 	8. nova.rpcclient.RPCClient#cast
 
-
-
 nova-compute:
-
-	1. 同nova-schedule处理前3步。rpc apis对应为nova.compute.manager.ComputeV3Proxy、nova.compute.manager.ComputeManager、nova.baserpc.BaseRPCAPI
+	1. 同nova-schedule处理前3步。rpc apis对应为nova.compute.manager.ComputeV3Proxy、ova.compute.manager.ComputeManager、nova.baserpc.BaseRPCAPI
 	2. nova.compute.manager.ComputeManager#run_instance
 	3. nova.compute.manager.ComputeManager#_run_instance
-
 		1. nova.compute.manager.ComputeManager#_prebuild_instance获得image元数据（内部还处理了...?）
-
 	4. nova.compute.manager.ComputeManager#_build_instance
-
 		1. nova.conductor.rpcapi.ConductorAPI#block_device_mapping_get_all_by_instance  
 		2. nova.compute.manager.ComputeManager#_allocate_network 获得网络
 		3. nova.compute.manager.ComputeManager#_instance_update 更新虚拟机状态和task状态
 		4. nova.compute.manager.ComputeManager#_prep_block_device 获得volume
-
 	5. nova.compute.manager.ComputeManager#_spawn
 	6. nova.virt.libvirt.driver.LibvirtDriver#spawn    （默认使用该libvirt driver）
-
 		1. nova.virt.libvirt.driver.LibvirtDriver#_create_image 创建image。
-
 			1. 使用glance镜像创建虚拟机：
 			2. 如果compute节点与glance不在同一节点，将glance镜像拷贝一份到compute节点（？代码还没有确定，实际测试如此）
 			3. 检查对应glance镜像是否存在：qemu-img info /opt/stack/data/nova/instances/_base/xxxxxxxx，
 			4. 然后创建快照：qemu-img create -f qcow2 -o backing_file=/opt/stack/data/nova/instances/_base/xxxx  /opt/stack/data/nova/instances/yyyyy/disk
-
 		2. nova.virt.libvirt.driver.LibvirtDriver#_get_guest_xml
-
 			1. nova.virt.libvirt.driver.LibvirtDriver#_get_guest_config   获得属性信息，填充LibvirtConfigGuest对象
 			2. nova.virt.libvirt.driver.LibvirtDriver#to_xml  创建xml，to_xml为LibvirtConfigGuest的父类
 
