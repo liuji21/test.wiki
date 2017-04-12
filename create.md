@@ -18,8 +18,7 @@ nova-schedule:
                                        **args)
 	3. nova.openstack.common.rpc.dispatcher.RpcDispatcher#dispatch
            result = getattr(proxyobj, method)(ctxt, **kwargs)   调用rpc apis中的方法名为method的方法。创建虚拟机的rpc消息的method为run_instance，对应的处理方法为nova.scheduler.manager.SchedulerManager#run_instance
-	4. nova.scheduler.manager.SchedulerManager#run_instance
-调用配置的filter driver的schedule_run_instance函数。默认driver为：nova.scheduler.filter_scheduler.FilterScheduler
+	4. nova.scheduler.manager.SchedulerManager#run_instance    调用配置的filter driver的schedule_run_instance函数。默认driver为：nova.scheduler.filter_scheduler.FilterScheduler
 	5. nova.scheduler.filter_scheduler.FilterScheduler#schedule_run_instance
 		1. nova.scheduler.filter_scheduler.FilterScheduler#_schedule   其中调用host manager类（由CONF.scheduler_host_manager指定）对象的get_filtered_hosts方法，获得可选用的compute节点。
 		2. nova.scheduler.host_manager.HostManager#get_filtered_hosts    调用nova.scheduler.host_manager.HostManager#_choose_host_filters获得CONF.scheduler_default_filters定义的filter集合
