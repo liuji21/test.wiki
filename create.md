@@ -21,14 +21,9 @@ nova-schedule:
 	4. nova.scheduler.manager.SchedulerManager#run_instance
 调用配置的filter driver的schedule_run_instance函数。默认driver为：nova.scheduler.filter_scheduler.FilterScheduler
 	5. nova.scheduler.filter_scheduler.FilterScheduler#schedule_run_instance
-
-		1. nova.scheduler.filter_scheduler.FilterScheduler#_schedule
-其中调用host manager类（由CONF.scheduler_host_manager指定）对象的get_filtered_hosts方法，获得可选用的compute节点。
-
-		2. nova.scheduler.host_manager.HostManager#get_filtered_hosts
-调用nova.scheduler.host_manager.HostManager#_choose_host_filters获得CONF.scheduler_default_filters定义的filter集合
+		1. nova.scheduler.filter_scheduler.FilterScheduler#_schedule   其中调用host manager类（由CONF.scheduler_host_manager指定）对象的get_filtered_hosts方法，获得可选用的compute节点。
+		2. nova.scheduler.host_manager.HostManager#get_filtered_hosts    调用nova.scheduler.host_manager.HostManager#_choose_host_filters获得CONF.scheduler_default_filters定义的filter集合
 然后调用nova.filters.BaseFilterHandler#get_filtered_objects执行各个filter的过滤
-
 		3. nova.filters.BaseFilterHandler#get_filtered_objects
 执行各个filter的过滤
 
