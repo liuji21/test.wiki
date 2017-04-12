@@ -3,16 +3,12 @@ nova-api:
 	1. api处理
 	2. nova.api.openstack.compute.servers.Controller#create
 	3. nova.compute.api.API#create
-
 		1. nova.compute.api.API#_provision_instances
-
 	4. nova.conductor.api.ComputeTaskAPI#build_instances
 	5. nova.conductor.rpcapi.ComputeTaskAPI#build_instances
 	6. nova.rpcclient.RPCClient#cast
 	7. nova.openstack.common.rpc.proxy.RpcProxy#cast
-	8. nova.openstack.common.rpc.__init__#cast
-在openstack中通过RPCClient.cast来发送消息，消息的分发通过RabbitMQ等消息中间件。消息发送方(Compute API)往
-topic exchange(scheduler topic)发送一个消息，消息消费者(Scheduler worker)从队列中获得消息
+	8. nova.openstack.common.rpc.__init__#cast  在openstack中通过RPCClient.cast来发送消息，消息的分发通过RabbitMQ等消息中间件。消息发送方(Compute API)往topic exchange(scheduler topic)发送一个消息，消息消费者(Scheduler worker)从队列中获得消息
 
 nova-schedule:
 
