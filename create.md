@@ -28,6 +28,7 @@ nova-schedule:
 	8. nova.rpcclient.RPCClient#cast
 
 nova-compute:
+
 	1. 同nova-schedule处理前3步。rpc apis对应为nova.compute.manager.ComputeV3Proxy、ova.compute.manager.ComputeManager、nova.baserpc.BaseRPCAPI
 	2. nova.compute.manager.ComputeManager#run_instance
 	3. nova.compute.manager.ComputeManager#_run_instance
