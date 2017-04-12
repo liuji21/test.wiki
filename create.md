@@ -48,7 +48,5 @@ nova-compute:
 		2. nova.virt.libvirt.driver.LibvirtDriver#_get_guest_xml
 			1. nova.virt.libvirt.driver.LibvirtDriver#_get_guest_config   获得属性信息，填充LibvirtConfigGuest对象
 			2. nova.virt.libvirt.driver.LibvirtDriver#to_xml  创建xml，to_xml为LibvirtConfigGuest的父类
-
-
 	7. nova.virt.libvirt.driver.LibvirtDriver#_create_domain_and_network 挂卷、创建网络和VM
 
