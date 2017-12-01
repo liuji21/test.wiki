@@ -1,4 +1,1 @@
-https://etherpad.openstack.org/p/nf
-http://lists.openstack.org/pipermail/openstack-dev/2014-June/038556.htmlv-meeting-agenda
-
-<http://www.meetup.com/Xian-OpenStack-Meetup>
+meeting.huawei.com;rms*.huawei.com;*.huawei.com;10.*;www*.huaweidevice.com;bbs*.huaweidevice.com;support.huaweidevice.com;*.huaweimossel.com;*.hwtrip.com;*.huaweisymantec.com;*.hisilicon.com;*.huaweimarine.com;*.smartcom.cc;*.vmall.huawei.com;127.0.0.1;172.16-31.*;192.168.*;*.pinjiantrip.com;uniportal*.huaweidevice.com;*.hwht.com;*.hwht.cn;*.honor.cn;186.100.*;10.175.38.41;*otc.t-systems*;192.168.*;localhost*;172.28.*;155.*;150.*;8.*;135.*;*.hw3static.com;
